@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   StyleSheet,
@@ -19,14 +19,18 @@ import BaseDatePicker from '../../../components/BaseDatePicker';
 import BaseSectionHeader from '../../../components/BaseSectionHeader';
 import { useAppDispatch, useAppSelector } from '../../../store/store-hooks';
 import { createStar, updateStar } from '../../../store/thunks/star-thunks';
-import { copyStarProfile } from '../../../services/MediaStorageService';
+import {
+  copyStarProfile,
+  deleteFile,
+} from '../../../services/MediaStorageService';
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
 import { showError } from '../../../utils/toast';
-import LoggerService from '../../../services/LoggerService';
 
 type NavProp = StackNavigationProp<StarsStackParamList, 'AddStar'>;
 type RoutePropType = RouteProp<StarsStackParamList, 'AddStar'>;
+
+const toFsPath = (uri: string): string => uri.replace('file://', '');
 
 const AddStarScreen = () => {
   const { theme } = useTheme();
@@ -64,6 +68,21 @@ const AddStarScreen = () => {
     existingStar?.imagePath,
   );
 
+  // Image bookkeeping: the photo the record started with, files picked during
+  // this session (not yet saved), and whether the save went through.
+  const originalImagePath = useRef(existingStar?.imagePath).current;
+  const pickedPaths = useRef<string[]>([]);
+  const saved = useRef(false);
+
+  useEffect(() => {
+    const picked = pickedPaths;
+    return () => {
+      if (!saved.current) {
+        picked.current.forEach(path => deleteFile(toFsPath(path)));
+      }
+    };
+  }, []);
+
   // ─── Custom attributes — pre-filled in edit mode ──────────
   const [customAttributes, setCustomAttributes] = useState<CustomAttribute[]>(
     existingStar?.customAttributes ?? [],
@@ -80,13 +99,36 @@ const AddStarScreen = () => {
     try {
       const internalPath = await copyStarProfile(uri, starId);
       // Image component needs file:// prefix for local paths
-      setImagePath(
-        internalPath.startsWith('file://')
-          ? internalPath
-          : `file://${internalPath}`,
-      );
+      const newPath = internalPath.startsWith('file://')
+        ? internalPath
+        : `file://${internalPath}`;
+      // Drop the previous unsaved pick from this session (never the original).
+      const previous = pickedPaths.current.pop();
+      if (previous) {
+        await deleteFile(toFsPath(previous));
+      }
+      pickedPaths.current.push(newPath);
+      setImagePath(newPath);
     } catch (e: any) {
       showError(e?.message ?? 'Failed to save image.');
+    }
+  };
+
+  const handleRemoveImage = async () => {
+    const current = imagePath;
+    setImagePath(undefined);
+    if (current && pickedPaths.current.includes(current)) {
+      pickedPaths.current = pickedPaths.current.filter(p => p !== current);
+      await deleteFile(toFsPath(current));
+    }
+  };
+
+  // After a successful save, delete the original photo if it was replaced
+  // or removed. Doing this at save time keeps cancel/back safe.
+  const cleanupReplacedImage = async () => {
+    saved.current = true;
+    if (originalImagePath && originalImagePath !== imagePath) {
+      await deleteFile(toFsPath(originalImagePath));
     }
   };
 
@@ -157,7 +199,6 @@ const AddStarScreen = () => {
           updatedAt: new Date().toISOString(),
         };
 
-        LoggerService.log('✏️ Dispatching updateStar...');
         const result = await dispatch(updateStar(updatedStar));
 
         if (updateStar.rejected.match(result)) {
@@ -165,6 +206,7 @@ const AddStarScreen = () => {
           return;
         }
 
+        await cleanupReplacedImage();
         navigation.goBack();
       } else {
         // ─── CREATE ───────────────────────────────────────
@@ -187,7 +229,6 @@ const AddStarScreen = () => {
           updatedAt: new Date().toISOString(),
         };
 
-        LoggerService.log('⭐ Dispatching createStar...');
         const result = await dispatch(createStar(newStar));
 
         if (createStar.rejected.match(result)) {
@@ -195,6 +236,7 @@ const AddStarScreen = () => {
           return;
         }
 
+        await cleanupReplacedImage();
         navigation.goBack();
       }
     } catch (e: any) {
@@ -220,7 +262,19 @@ const AddStarScreen = () => {
           onPress={handlePickImage}
         >
           {imagePath ? (
-            <Image source={{ uri: imagePath }} style={styles.image} />
+            <>
+              <Image source={{ uri: imagePath }} style={styles.image} />
+              <TouchableOpacity
+                style={[
+                  styles.removeImageBtn,
+                  { backgroundColor: theme.status.error },
+                ]}
+                onPress={handleRemoveImage}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
+                <Text style={styles.removeImageBtnText}>✕</Text>
+              </TouchableOpacity>
+            </>
           ) : (
             <View style={styles.imagePlaceholder}>
               <Text style={styles.imageIcon}>📷</Text>
@@ -468,6 +522,21 @@ const styles = StyleSheet.create({
   saveButtonText: {
     color: '#FFFFFF',
     fontSize: 16,
+    fontWeight: '700',
+  },
+  removeImageBtn: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  removeImageBtnText: {
+    color: '#FFFFFF',
+    fontSize: 12,
     fontWeight: '700',
   },
 });
