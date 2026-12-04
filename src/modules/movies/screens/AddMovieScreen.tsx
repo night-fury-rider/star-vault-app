@@ -25,6 +25,8 @@ import {
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
 import { showError } from '../../../utils/toast';
+import { KeyboardAwareScreen } from '../../../components/KeyboardAwareScreen';
+import { FormScrollView } from '../../../components/FormScrollView';
 
 type NavProp = StackNavigationProp<MoviesStackParamList, 'AddMovie'>;
 type RoutePropType = RouteProp<MoviesStackParamList, 'AddMovie'>;
@@ -236,8 +238,8 @@ const AddMovieScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <ScrollView
+    <KeyboardAwareScreen>
+      <FormScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -375,7 +377,7 @@ const AddMovieScreen = () => {
         </TouchableOpacity>
 
         <View style={styles.bottomSpacing} />
-      </ScrollView>
+      </FormScrollView>
 
       {/* Save Button */}
       <View
@@ -401,7 +403,7 @@ const AddMovieScreen = () => {
           )}
         </TouchableOpacity>
       </View>
-    </View>
+    </KeyboardAwareScreen>
   );
 };
 

@@ -26,6 +26,8 @@ import {
 import 'react-native-get-random-values';
 import { v4 as uuidv4 } from 'uuid';
 import { showError } from '../../../utils/toast';
+import { FormScrollView } from '../../../components/FormScrollView';
+import { KeyboardAwareScreen } from '../../../components/KeyboardAwareScreen';
 
 type NavProp = StackNavigationProp<StarsStackParamList, 'AddStar'>;
 type RoutePropType = RouteProp<StarsStackParamList, 'AddStar'>;
@@ -247,8 +249,8 @@ const AddStarScreen = () => {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.background }]}>
-      <ScrollView
+    <KeyboardAwareScreen>
+      <FormScrollView
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
@@ -406,7 +408,7 @@ const AddStarScreen = () => {
         </TouchableOpacity>
 
         <View style={styles.bottomSpacing} />
-      </ScrollView>
+      </FormScrollView>
 
       {/* Save Button */}
       <View
@@ -432,7 +434,7 @@ const AddStarScreen = () => {
           )}
         </TouchableOpacity>
       </View>
-    </View>
+    </KeyboardAwareScreen>
   );
 };
 
