@@ -1,14 +1,14 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import {
   View,
-  Text,
   TouchableOpacity,
   StyleSheet,
   Platform,
   TextInput,
 } from 'react-native';
+import {Text} from './ThemedText';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { useTheme } from '../theme';
+import {useTheme} from '../theme';
 
 interface Props {
   label: string;
@@ -29,8 +29,8 @@ const dateToDisplay = (date: Date) =>
     day: 'numeric',
   });
 
-const BaseDatePicker = ({ label, value, onChange, required }: Props) => {
-  const { theme } = useTheme();
+const BaseDatePicker = ({label, value, onChange, required}: Props) => {
+  const {theme} = useTheme();
   const [show, setShow] = useState(false);
   const [manualMode, setManualMode] = useState(false);
   const [manualText, setManualText] = useState('');
@@ -95,12 +95,12 @@ const BaseDatePicker = ({ label, value, onChange, required }: Props) => {
     <View style={styles.container}>
       {/* Label + toggle */}
       <View style={styles.labelRow}>
-        <Text style={[styles.label, { color: theme.text.secondary }]}>
+        <Text style={[styles.label, {color: theme.text.secondary}]}>
           {label}
-          {required && <Text style={{ color: theme.status.error }}> *</Text>}
+          {required && <Text style={{color: theme.status.error}}> *</Text>}
         </Text>
         <TouchableOpacity onPress={toggleMode}>
-          <Text style={[styles.toggleText, { color: theme.primary }]}>
+          <Text style={[styles.toggleText, {color: theme.primary}]}>
             {manualMode ? '📅 Use Picker' : '⌨️ Type Date'}
           </Text>
         </TouchableOpacity>
@@ -126,12 +126,12 @@ const BaseDatePicker = ({ label, value, onChange, required }: Props) => {
             maxLength={10}
           />
           {manualError && (
-            <Text style={[styles.errorText, { color: theme.status.error }]}>
+            <Text style={[styles.errorText, {color: theme.status.error}]}>
               {manualError}
             </Text>
           )}
           {value && !manualError && (
-            <Text style={[styles.parsedDate, { color: theme.status.success }]}>
+            <Text style={[styles.parsedDate, {color: theme.status.success}]}>
               ✓ {dateToDisplay(value)}
             </Text>
           )}
@@ -146,14 +146,12 @@ const BaseDatePicker = ({ label, value, onChange, required }: Props) => {
               borderColor: theme.border,
             },
           ]}
-          onPress={() => setShow(true)}
-        >
+          onPress={() => setShow(true)}>
           <Text
             style={[
               styles.dateText,
-              { color: value ? theme.text.primary : theme.text.muted },
-            ]}
-          >
+              {color: value ? theme.text.primary : theme.text.muted},
+            ]}>
             📅 {value ? dateToDisplay(value) : 'Select date'}
           </Text>
         </TouchableOpacity>

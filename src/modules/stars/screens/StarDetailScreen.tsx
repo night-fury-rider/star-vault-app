@@ -1,7 +1,6 @@
 import React, { useEffect, useLayoutEffect } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   ScrollView,
   Image,
@@ -9,6 +8,7 @@ import {
   Linking,
   Alert,
 } from 'react-native';
+import { Text } from '../../../components/ThemedText';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Icon from 'react-native-vector-icons/Ionicons';

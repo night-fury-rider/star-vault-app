@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   FlatList,
   Image,
@@ -10,6 +9,7 @@ import {
   StatusBar,
   SafeAreaView,
 } from 'react-native';
+import { Text } from '../../../components/ThemedText';
 import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import Video from 'react-native-video';
 import {

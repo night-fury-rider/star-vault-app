@@ -8,6 +8,7 @@
     "android:aab": "cd android && ./gradlew clean && ./gradlew bundleRelease",
     "android:apk": "cd android && ./gradlew clean && ./gradlew assembleRelease",
     "android:clean": "cd android && ./gradlew clean",
+    "assets:link": "node scripts/link-assets.js",
     "export-src": "node scripts/export-src.js",
     "ios": "react-native run-ios",
     "lint": "eslint .",

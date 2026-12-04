@@ -1,7 +1,6 @@
-import React, { useRef } from 'react';
+import React, {useRef} from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   TouchableOpacity,
   Image,
@@ -9,8 +8,9 @@ import {
   PanResponder,
   Alert,
 } from 'react-native';
-import { useTheme } from '../theme';
-import { BaseItem } from './base-types';
+import {Text} from './ThemedText';
+import {useTheme} from '../theme';
+import {BaseItem} from './base-types';
 
 interface Props {
   item: BaseItem;
@@ -20,8 +20,8 @@ interface Props {
 
 const SWIPE_THRESHOLD = -80;
 
-const BaseCard = ({ item, onPress, onDelete }: Props) => {
-  const { theme } = useTheme();
+const BaseCard = ({item, onPress, onDelete}: Props) => {
+  const {theme} = useTheme();
   const translateX = useRef(new Animated.Value(0)).current;
   const deleteOpacity = useRef(new Animated.Value(0)).current;
 
@@ -85,16 +85,14 @@ const BaseCard = ({ item, onPress, onDelete }: Props) => {
             backgroundColor: theme.status.error,
             opacity: deleteOpacity,
           },
-        ]}
-      >
+        ]}>
         <Text style={styles.deleteText}>🗑 Delete</Text>
       </Animated.View>
 
       {/* Card */}
       <Animated.View
-        style={[{ transform: [{ translateX }] }]}
-        {...panResponder.panHandlers}
-      >
+        style={[{transform: [{translateX}]}]}
+        {...panResponder.panHandlers}>
         <TouchableOpacity
           style={[
             styles.card,
@@ -105,17 +103,16 @@ const BaseCard = ({ item, onPress, onDelete }: Props) => {
             },
           ]}
           onPress={() => onPress(item)}
-          activeOpacity={0.85}
-        >
+          activeOpacity={0.85}>
           {/* Avatar */}
-          <View style={[styles.avatar, { backgroundColor: theme.card }]}>
+          <View style={[styles.avatar, {backgroundColor: theme.card}]}>
             {item.imagePath ? (
               <Image
-                source={{ uri: item.imagePath }}
+                source={{uri: item.imagePath}}
                 style={styles.avatarImage}
               />
             ) : (
-              <Text style={[styles.avatarText, { color: theme.primary }]}>
+              <Text style={[styles.avatarText, {color: theme.primary}]}>
                 {item.name.charAt(0).toUpperCase()}
               </Text>
             )}
@@ -124,21 +121,19 @@ const BaseCard = ({ item, onPress, onDelete }: Props) => {
           {/* Content */}
           <View style={styles.content}>
             <Text
-              style={[styles.name, { color: theme.text.primary }]}
-              numberOfLines={1}
-            >
+              style={[styles.name, {color: theme.text.primary}]}
+              numberOfLines={1}>
               {item.name}
             </Text>
             <Text
-              style={[styles.bio, { color: theme.text.secondary }]}
-              numberOfLines={2}
-            >
+              style={[styles.bio, {color: theme.text.secondary}]}
+              numberOfLines={2}>
               {item.bio || 'No bio available'}
             </Text>
           </View>
 
           {/* Arrow */}
-          <Text style={[styles.arrow, { color: theme.text.muted }]}>›</Text>
+          <Text style={[styles.arrow, {color: theme.text.muted}]}>›</Text>
         </TouchableOpacity>
       </Animated.View>
     </View>
@@ -174,7 +169,7 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: 14,
     borderWidth: 1,
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.08,
     shadowRadius: 6,
     elevation: 3,

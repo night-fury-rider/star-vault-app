@@ -1,6 +1,7 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { useTheme } from '../theme';
+import {View, StyleSheet} from 'react-native';
+import {useTheme} from '../theme';
+import {Text} from './ThemedText';
 
 interface Props {
   searchQuery?: string;
@@ -13,16 +14,16 @@ const BaseEmptyState = ({
   entityName = 'items',
   emptyMessage,
 }: Props) => {
-  const { theme } = useTheme();
+  const {theme} = useTheme();
   const isSearchEmpty = searchQuery && searchQuery.length > 0;
 
   return (
     <View style={styles.container}>
       <Text style={styles.illustration}>{isSearchEmpty ? '🔍' : '🌟'}</Text>
-      <Text style={[styles.title, { color: theme.text.primary }]}>
+      <Text style={[styles.title, {color: theme.text.primary}]}>
         {isSearchEmpty ? 'No results found' : `No ${entityName} Yet`}
       </Text>
-      <Text style={[styles.subtitle, { color: theme.text.secondary }]}>
+      <Text style={[styles.subtitle, {color: theme.text.secondary}]}>
         {isSearchEmpty
           ? `No ${entityName} matched "${searchQuery}". Try a different name.`
           : emptyMessage ||

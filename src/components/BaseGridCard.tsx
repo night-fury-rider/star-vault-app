@@ -1,15 +1,15 @@
 import React from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   TouchableOpacity,
   Image,
   Alert,
   Dimensions,
 } from 'react-native';
-import { useTheme } from '../theme';
-import { BaseItem } from './base-types';
+import {Text} from './ThemedText';
+import {useTheme} from '../theme';
+import {BaseItem} from './base-types';
 
 interface Props {
   item: BaseItem;
@@ -27,12 +27,12 @@ const TITLE_HEIGHT = 36;
 const IMAGE_HEIGHT = Math.round(CARD_WIDTH * 1.2);
 const CARD_HEIGHT = IMAGE_HEIGHT + TITLE_HEIGHT;
 
-const BaseGridCard = ({ item, onPress, onDelete }: Props) => {
-  const { theme } = useTheme();
+const BaseGridCard = ({item, onPress, onDelete}: Props) => {
+  const {theme} = useTheme();
 
   const handleLongPress = () => {
     Alert.alert('Remove', `Are you sure you want to remove "${item.name}"?`, [
-      { text: 'Cancel', style: 'cancel' },
+      {text: 'Cancel', style: 'cancel'},
       {
         text: 'Remove',
         style: 'destructive',
@@ -53,29 +53,27 @@ const BaseGridCard = ({ item, onPress, onDelete }: Props) => {
       ]}
       onPress={() => onPress(item)}
       onLongPress={handleLongPress}
-      activeOpacity={0.85}
-    >
+      activeOpacity={0.85}>
       {/* Image — 80% height */}
-      <View style={[styles.imageContainer, { backgroundColor: theme.card }]}>
+      <View style={[styles.imageContainer, {backgroundColor: theme.card}]}>
         {item.imagePath ? (
           <Image
-            source={{ uri: item.imagePath }}
+            source={{uri: item.imagePath}}
             style={styles.image}
             resizeMode="cover"
           />
         ) : (
-          <Text style={[styles.avatarText, { color: theme.primary }]}>
+          <Text style={[styles.avatarText, {color: theme.primary}]}>
             {item.name.charAt(0).toUpperCase()}
           </Text>
         )}
       </View>
 
       {/* Title — 20% height */}
-      <View style={[styles.titleContainer, { backgroundColor: theme.surface }]}>
+      <View style={[styles.titleContainer, {backgroundColor: theme.surface}]}>
         <Text
-          style={[styles.name, { color: theme.text.primary }]}
-          numberOfLines={1}
-        >
+          style={[styles.name, {color: theme.text.primary}]}
+          numberOfLines={1}>
           {item.name}
         </Text>
       </View>
@@ -93,7 +91,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1,
     overflow: 'hidden',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.08,
     shadowRadius: 6,
     elevation: 3,

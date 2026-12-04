@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   View,
-  Text,
   StyleSheet,
   TouchableOpacity,
   ScrollView,
@@ -9,6 +8,7 @@ import {
   ActivityIndicator,
   StatusBar,
 } from 'react-native';
+import { Text } from '../../../components/ThemedText';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { version as APP_VERSION } from '../../../../package.json';
 import { useTheme } from '../../../theme';

@@ -1,12 +1,7 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  StyleSheet,
-  TextInputProps,
-} from 'react-native';
-import { useTheme } from '../theme';
+import {View, TextInput, StyleSheet, TextInputProps} from 'react-native';
+import {useTheme} from '../theme';
+import {Text} from './ThemedText';
 
 interface Props extends TextInputProps {
   label: string;
@@ -14,14 +9,14 @@ interface Props extends TextInputProps {
   error?: string;
 }
 
-const BaseInput = ({ label, required, error, ...rest }: Props) => {
-  const { theme } = useTheme();
+const BaseInput = ({label, required, error, ...rest}: Props) => {
+  const {theme} = useTheme();
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.label, { color: theme.text.secondary }]}>
+      <Text style={[styles.label, {color: theme.text.secondary}]}>
         {label}
-        {required && <Text style={{ color: theme.status.error }}> *</Text>}
+        {required && <Text style={{color: theme.status.error}}> *</Text>}
       </Text>
       <TextInput
         style={[
@@ -36,9 +31,7 @@ const BaseInput = ({ label, required, error, ...rest }: Props) => {
         {...rest}
       />
       {error && (
-        <Text style={[styles.error, { color: theme.status.error }]}>
-          {error}
-        </Text>
+        <Text style={[styles.error, {color: theme.status.error}]}>{error}</Text>
       )}
     </View>
   );
